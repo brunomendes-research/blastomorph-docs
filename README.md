@@ -1,48 +1,46 @@
+<p align="center">
+  <img src="assets/banner.png" alt="BlastoMorph: AI-driven blastocyst selection and morphological analysis; conceptual illustration" width="100%">
+</p>
 
-### [BlastoMorph](https://github.com/brunomendes-research/blastomorph-docs)
-**AI-Driven Blastocyst Selection and Morphological Analysis**
+<h1 align="center">BlastoMorph</h1>
+<p align="center"><strong>AI-Driven Blastocyst Selection and Morphological Analysis</strong></p>
+<p align="center">Computational Embryology · Biomedical Image Analysis · Deep Learning</p>
 
-Computational Embryology | Biomedical Image Analysis | Deep Learning
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Research%20Software-2563EB?style=flat-square)
-![Access](https://img.shields.io/badge/Access-Public%20Documentation-64748B?style=flat-square)
-
----
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch">
+  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&amp;logo=opencv&amp;logoColor=white" alt="OpenCV">
+  <img src="https://img.shields.io/badge/Status-Research%20Software-2563EB?style=flat-square" alt="Research software">
+  <img src="https://img.shields.io/badge/Access-Public%20Documentation-64748B?style=flat-square" alt="Public documentation">
+</p>
 
 ## Overview
 
-BlastoMorph is a research software platform designed for automated blastocyst frame selection, anatomical segmentation, and morphological analysis.
+BlastoMorph is a research software platform designed to automate representative blastocyst frame selection, anatomical segmentation, and morphological image analysis. It combines deep learning and computer vision to prepare structured imaging outputs for computational embryology research.
 
-The platform integrates artificial intelligence, deep learning, and computer vision to support computational embryology and the preparation of structured image data for biomedical research.
+## Core Capabilities
 
-## Scientific Background
+- Representative frame selection from time-lapse embryo sequences.
+- Deep learning-based segmentation of the inner cell mass and trophectoderm.
+- Computational delineation of the blastocoel from anatomical masks.
+- Anatomical quality control and review of uncertain cases.
+- Export of structured images and metadata for downstream research.
 
-Blastocyst morphology is an important component of embryo assessment in assisted reproductive technologies.
+## Anatomical Segmentation
 
-Computational approaches to embryo image analysis may support the systematic identification and characterization of morphological structures, facilitating quantitative analyses and downstream research applications.
+| Structure | Abbreviation | Approach | Overlay color |
+| --- | --- | --- | --- |
+| Inner cell mass | ICM | Deep learning segmentation | Blue |
+| Trophectoderm | TE | Deep learning segmentation | Magenta |
+| Blastocoel | BC | Computational delineation | Green |
 
-BlastoMorph was developed to investigate computational solutions for these challenges.
+The blastocoel is a fluid-filled cavity. Its delineation is derived from anatomical masks rather than an independent neural network in the documented pipeline.
 
-## Project Objectives
+<p align="center">
+  <img src="assets/segmentation.png" alt="Original image, ICM overlay, blastocoel overlay and combined anatomical overlay" width="100%">
+</p>
 
-- Automate representative blastocyst frame selection.
-- Segment relevant blastocyst anatomical structures.
-- Support standardized morphological image analysis.
-- Implement anatomical quality control and review mechanisms.
-- Generate structured image outputs for downstream research.
-
-## Anatomical Structures
-
-| Structure | Abbreviation | Computational Approach |
-| --- | --- | --- |
-| Inner Cell Mass | ICM | Deep learning segmentation |
-| Trophectoderm | TE | Deep learning segmentation |
-| Blastocoel | BC | Computational delineation |
-
-Blastocoel delineation is derived from anatomical segmentation outputs rather than an independent neural network.
+*Illustrative example of software segmentation outputs; not a quantitative validation result.*
 
 ## Computational Workflow
 
@@ -57,59 +55,46 @@ flowchart TD
     F --> G[Structured research outputs]
 ```
 
-## Technical Capabilities
+## Software Interface
 
-- Automated temporal frame selection.
-- Deep learning-based anatomical segmentation.
-- Ensemble-based inference.
-- Image processing and morphological analysis.
-- Anatomical quality assessment.
-- Identification of cases requiring review.
-- Structured image and metadata export.
+The desktop interface supports processing of selected images or complete sequences. The following screenshot shows the input configuration screen, with the local filesystem path obscured.
+
+<p align="center">
+  <img src="assets/interface-preview.png" alt="BlastoMorph desktop input configuration" width="100%">
+</p>
+
+## Experimental 3D Reconstruction
+
+An experimental visualization module explores geometric reconstruction from segmented two-dimensional images. Depth along the Z axis is computationally inferred; the visualization does not represent directly acquired volumetric data or independently validated three-dimensional anatomy.
+
+<p align="center">
+  <img src="assets/reconstruction-3d.png" alt="Experimental 3D visualization with inferred depth" width="100%">
+</p>
+
+*Experimental visualization of inferred geometry. Not a direct volumetric acquisition.*
 
 ## Technology Stack
 
-| Category | Technologies |
+| Domain | Technologies and methods |
 | --- | --- |
 | Programming | Python |
-| Deep Learning | PyTorch |
-| Computer Vision | OpenCV |
-| Graphical Interface | PyQt6 |
-| Research Methods | Ensemble Learning, Image Segmentation, Temporal Analysis |
+| Deep learning | PyTorch |
+| Computer vision | OpenCV |
+| Desktop interface | PyQt6 |
+| Computational methods | Ensemble inference, image segmentation, temporal analysis |
 
 ## Research Applications
 
-BlastoMorph is designed to support research in:
+Computational embryology, biomedical image segmentation, morphological characterization, automated image analysis, and preparation of imaging data for downstream predictive modeling. BlastoMorph is not itself a gestational outcome prediction model.
 
-- Computational embryology.
-- Biomedical image segmentation.
-- Blastocyst morphological characterization.
-- Automated image analysis.
-- Preparation of imaging data for predictive modeling.
+## Project Status and Access
 
-The platform is not itself a gestational outcome prediction model.
-
-## Project Status
-
-BlastoMorph is research software under continued development and evaluation.
-
-This repository provides public-facing project documentation. Source code, trained model weights, restricted datasets, and unpublished experimental results are not publicly distributed.
-
-The platform is intended for research purposes and is not presented as a clinically validated diagnostic or decision-making system.
+Research software under continued development and evaluation. This repository provides public-facing documentation only. Source code, trained weights, restricted datasets, and unpublished experimental results are not distributed here. The software is not presented as a clinically validated diagnostic or decision-making system.
 
 ## Author
 
-**Bruno Gomes Mendes**
-
-Biotechnology Engineer and AI & Computer Vision Researcher
-
+**Bruno Gomes Mendes**  
+Biotechnology Engineer · AI & Computer Vision Researcher  
 São Paulo State University (UNESP), Brazil
 
-- [GitHub](https://github.com/brunomendes-research)
-- [ORCID](https://orcid.org/0009-0007-9590-6196)
-- [Google Scholar](https://scholar.google.com/citations?user=Y5M4ZEwAAAAJ&hl=en)
-- [LinkedIn](https://www.linkedin.com/in/bruno-mendes-ai/)
-
----
-
-*BlastoMorph — Artificial Intelligence for Computational Embryology.*
+[GitHub](https://github.com/brunomendes-research) · [ORCID](https://orcid.org/0009-0007-9590-6196) · [Google Scholar](https://scholar.google.com/citations?user=Y5M4ZEwAAAAJ&hl=en) · [LinkedIn](https://www.linkedin.com/in/bruno-mendes-ai/)
