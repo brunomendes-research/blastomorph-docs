@@ -44,16 +44,33 @@ The blastocoel is a fluid-filled cavity. Its delineation is derived from anatomi
 
 ## Computational Workflow
 
+BlastoMorph supports two input modes: direct analysis of pre-selected images and temporal selection from time-lapse sequences. Both converge on the same anatomical analysis workflow.
+
 ```mermaid
 flowchart TD
-    A[Time-lapse embryo images] --> B[Temporal frame selection]
-    B --> C[ICM segmentation]
-    B --> D[TE segmentation]
-    C --> E[Blastocoel delineation]
-    D --> E
-    E --> F[Anatomical quality control]
-    F --> G[Structured research outputs]
+    A[Pre-selected blastocyst images] --> C[ICM and TE segmentation]
+    B[Time-lapse embryo sequences] --> T[Temporal frame selection]
+    T --> C
+    C --> D[Blastocoel delineation]
+    D --> Q[Anatomical quality control]
+    Q -->|Accepted| O[Structured research outputs]
+    Q -->|Requires review| R[Review workflow]
 ```
+
+## Scientific Quality and Traceability
+
+The documented pipeline flags anatomically unsuitable cases for review instead of generating synthetic masks to compensate for missing boundaries. Versioned releases, controlled configurations, release manifests, automated verification routines and structured exports support research traceability. These mechanisms do not establish independent reproducibility or clinical validation.
+
+## Technical Documentation
+
+| Document | Scope |
+| --- | --- |
+| [Computational architecture](docs/architecture.md) | Processing modes and logical system components |
+| [Scientific methodology](docs/methodology.md) | Temporal selection, anatomical segmentation and interpretation |
+| [Anatomical quality control](docs/quality-control.md) | Review criteria and handling of unsuitable outputs |
+| [Reproducibility and traceability](docs/reproducibility.md) | Versioning, verification mechanisms and evidence limits |
+| [Development milestones and roadmap](docs/roadmap.md) | Consolidated release and experimental development |
+
 
 ## Software Interface
 
@@ -89,7 +106,7 @@ Computational embryology, biomedical image segmentation, morphological character
 
 ## Project Status and Access
 
-Research software under continued development and evaluation. This repository provides public-facing documentation only. Source code, trained weights, restricted datasets, and unpublished experimental results are not distributed here. The software is not presented as a clinically validated diagnostic or decision-making system.
+The consolidated 2D research software release v1.0.0 dates to August 2026. The experimental 3D module is a separate development direction. Research software remains under continued development and evaluation. This repository provides public-facing documentation only. Source code, trained weights, restricted datasets, and unpublished experimental results are not distributed here. The software is not presented as a clinically validated diagnostic or decision-making system.
 
 ## Author
 
